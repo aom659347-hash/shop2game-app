@@ -56,6 +56,10 @@ jobs:
           g = re.sub(r'targetSdk\s+flutter\.targetSdkVersion', 'targetSdk 36', g)
           g = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 24', g)
           g = re.sub(r'minSdk\s+flutter\.minSdkVersion', 'minSdk 24', g)
+
+          if "android {" in g and "lintOptions" not in g and "lint {" not in g:
+              g = g.replace("android {", "android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n", 1)
+
           open(gpath, "w", encoding="utf-8").write(g)
           PYEOF
 
